@@ -5,17 +5,17 @@ services:
     container_name: backend
     volumes:
       - ./backend:/backend
-    env_file: ".env.dev"
+    env_file: '.env.dev'
     ports:
-      - "8000:8000"
+      - '8000:8000'
     depends_on:
       - backend-db
 
   backend-worker:
     build: ./backend
-    command: [ 'celery', '-A', 'src.tasks.celery_app', 'worker', '-l', 'info' ]
+    command: ['celery', '-A', 'src.tasks.celery_app', 'worker', '-l', 'info']
     container_name: backend-worker
-    env_file: ".env.dev"
+    env_file: '.env.dev'
     volumes:
       - ./backend:/backend
     depends_on:
@@ -25,8 +25,8 @@ services:
     image: postgres:latest
     container_name: backend-db
     ports:
-      - "5433:5433"
-    env_file: ".env.dev"
+      - '5433:5433'
+    env_file: '.env.dev'
     volumes:
       - backend-db-volume:/var/lib/postgresql
 
@@ -37,10 +37,10 @@ services:
   frontend:
     build:
       context: ./frontend
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.dev
     container_name: frontend
     ports:
-      - "3000:3000"
+      - '3000:3000'
 
 volumes:
   backend-db-volume:

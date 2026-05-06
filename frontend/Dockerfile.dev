@@ -1,0 +1,18 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Копируем package.json и устанавливаем зависимости
+COPY package*.json ./
+COPY yarn.lock* ./
+
+# Устанавливаем все зависимости (включая dev)
+RUN npm ci
+
+# Копируем исходники
+COPY . .
+
+EXPOSE 3000
+
+# Запускаем в режиме разработки
+CMD ["npm", "run", "dev"]
